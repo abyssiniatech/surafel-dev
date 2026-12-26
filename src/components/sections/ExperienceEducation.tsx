@@ -56,7 +56,9 @@ export function ExperienceEducation() {
                   <div className="mt-4 flex flex-wrap gap-2 text-xs">
                     <span className="tag">{item.period}</span>
                     <span className="tag">{item.gpa}</span>
-                    <span className="tag">Medium: {item.medium}</span>
+                    {item.medium ? (
+                      <span className="tag">Medium: {item.medium}</span>
+                    ) : null}
                   </div>
                   <p className="mt-4 text-xs leading-6 text-slate-500 dark:text-slate-400">{item.focus}</p>
                 </MotionCard>

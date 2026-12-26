@@ -119,6 +119,8 @@ export const projects: Project[] = [
     status: "Featured",
     accent: "indigo",
     githubUrl: "https://github.com",
+    liveUrl: "https://example.com",
+    liveUrlIsPlaceholder: true,
   },
   {
     title: "School Management Dashboard",
@@ -213,12 +215,11 @@ export const education: Education[] = [
     medium: "English",
   },
   {
-    degree: "Graphic Design & Video Editing Certification",
-    institution: "Addis Ababa",
-    period: "2023",
-    gpa: "Certified",
-    focus: "Motion Graphics & Visual Content Production",
-    medium: "English",
+    degree: "Video and Photo Editing Training Certificate",
+    institution: "Liket College, Addis Ababa",
+    period: "April 2023",
+    gpa: "Completed",
+    focus: "Three-month nonformal TVET program",
   },
 ];
 
@@ -231,7 +232,7 @@ export const certifications: Certification[] = [
   },
   {
     name: "Full-Stack Software Development Bootcamp",
-    issuer: "Addis Ababa University · QIYAS Project",
+    issuer: "EASE-QIYAS Skills for Job · Entrepreneurship Development Institute",
     imagePath: "/certificates/full-stack-development.jpg",
     date: "Web & mobile · May–October 2026",
   },
@@ -265,6 +266,12 @@ export const certifications: Certification[] = [
     date: "Completed May 31, 2023 · Approx. 11 hours",
     verificationUrl:
       "https://www.coursera.org/account/accomplishments/verify/9ZXGQ26C3N2B",
+  },
+  {
+    name: "Video and Photo Editing Training",
+    issuer: "Addis Ababa City Government TVET Agency · Liket College",
+    imagePath: "/certificates/video-photo-editing-liket.jpg",
+    date: "April 18, 2023 · Three-month nonformal TVET program",
   },
 ];
 

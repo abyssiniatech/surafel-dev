@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, CodeXml } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CodeXml, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { projects } from "@/data/portfolio";
 import type { ProjectCategory } from "@/types/portfolio";
@@ -117,11 +117,12 @@ export function Projects() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Open live demo for ${project.title}`}
+                      aria-label={`Open live demo for ${project.title}${project.liveUrlIsPlaceholder ? " (placeholder link)" : ""}`}
+                      title={project.liveUrlIsPlaceholder ? "Placeholder link — replace with the deployed demo URL" : "Open live demo"}
                       className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-blue-500 hover:text-blue-700 dark:border-white/10 dark:text-slate-300 dark:hover:text-blue-300"
                     >
                       Live Demo
-                      <ArrowUpRight size={14} aria-hidden="true" />
+                      <ExternalLink size={14} aria-hidden="true" />
                     </a>
                   ) : null}
                 </div>

@@ -12,6 +12,7 @@ export interface Project {
   tags: string[];
   githubUrl?: string;
   liveUrl?: string;
+  liveUrlIsPlaceholder?: boolean;
   status: "Featured" | "Concept";
   accent: "cyan" | "indigo" | "violet";
 }
@@ -30,7 +31,7 @@ export interface Education {
   period: string;
   gpa: string;
   focus: string;
-  medium: string;
+  medium?: string;
 }
 
 export interface Certification {
