@@ -19,7 +19,7 @@ export const profile: PortfolioProfile = {
   whatsapp: "https://wa.me/251977898771",
   linkedin: "https://www.linkedin.com/in/surafelmengist",
   facebook: "https://web.facebook.com/profile.php?id=61573876482494",
-  github: "https://github.com",
+  github: "https://github.com/abyssiniatech",
   cvPath: "/Surafel_Mengist_CV.pdf",
   photoPath: "/profile.jpg",
   summary: [
@@ -106,7 +106,7 @@ export const projects: Project[] = [
     tags: ["React", "Node.js", "REST API", "Database Design"],
     status: "Featured",
     accent: "cyan",
-    githubUrl: "https://github.com",
+    githubUrl: "https://github.com/abyssiniatech/AgriConnect",
   },
   {
     title: "Skills Tracker",
@@ -118,7 +118,7 @@ export const projects: Project[] = [
     tags: ["React 19", "TypeScript", "Vite", "Tailwind CSS"],
     status: "Featured",
     accent: "indigo",
-    githubUrl: "https://github.com",
+    githubUrl: "https://github.com/abyssiniatech/Skills-Tracker",
   },
   {
     title: "School Management Dashboard",
@@ -130,7 +130,7 @@ export const projects: Project[] = [
     tags: ["MERN Stack", "MongoDB", "Express", "React", "Node.js"],
     status: "Concept",
     accent: "violet",
-    githubUrl: "https://github.com",
+    githubUrl: "https://github.com/abyssiniatech/School-Management-Dashboard",
   },
   {
     title: "Personal Finance Tracker",
@@ -142,7 +142,7 @@ export const projects: Project[] = [
     tags: ["TypeScript", "React", "Tailwind CSS"],
     status: "Featured",
     accent: "cyan",
-    githubUrl: "https://github.com",
+    githubUrl: "https://github.com/abyssiniatech/Personal-Finance-Tracker",
   },
   {
     title: "Weather & Forecast",
@@ -154,7 +154,7 @@ export const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "REST API", "Responsive UI"],
     status: "Concept",
     accent: "indigo",
-    githubUrl: "https://github.com",
+    githubUrl: "https://github.com/abyssiniatech/Weather-Forecast",
   },
   {
     title: "Health & BMI Analytics",
@@ -166,7 +166,7 @@ export const projects: Project[] = [
     tags: ["TypeScript", "Frontend Architecture"],
     status: "Featured",
     accent: "violet",
-    githubUrl: "https://github.com",
+    githubUrl: "https://github.com/abyssiniatech/Health-BMI-Analytics",
   },
 ];
 
