@@ -1,34 +1,27 @@
-# surafel.dev
+Hi, I'm Surafel Mengist Berehun 👋
 
-Personal portfolio of Surafel Mengist Berehun, a full-stack software engineer and ICT educator in Addis Ababa, Ethiopia.
+Full-Stack Software Engineer & ICT/Programming Educator based in Addis Ababa, Ethiopia.
+I build web and mobile applications with React, Next.js, Angular, Flutter, and ASP.NET Core, and I have spent 10+ years teaching programming logic and digital skills.
+🌐 Portfolio: surafel.dev
+💼 Open to: Remote Full-Stack Software Engineering roles & freelance collaborations
+🎓 Next Chapter: Preparing for an MSc in Germany focused on Distributed Systems & AI Engineering
 
-## Stack
+ Tech Stack
 
-- Next.js App Router and TypeScript
-- Tailwind CSS
-- Framer Motion
-- Lucide React
+• Frontend & Mobile: React 19, Next.js, Angular, TypeScript, JavaScript (ES6+), Flutter, Dart, Tailwind CSS, RxJS
+• Backend & Architecture: ASP.NET Core, C#, Node.js, Express.js, Python, REST APIs, SignalR, Clean Architecture, CQRS + MediatR, JWT
+• Databases & ORMs: PostgreSQL, MongoDB, SQLite, Entity Framework Core, Prisma ORM
+• DevOps & Tools: Git, GitHub (135+ repositories), Docker, Postman, Linux, Vercel, Swagger/OpenAPI
 
-## Run locally
+ Featured Projects
 
-```bash
-npm install
-npm run dev
-```
+• AgriConnect — Full-stack platform connecting farmers, suppliers, and customers for agricultural commerce (React, Node.js, REST API, Database Design).
+• Skills Tracker — Responsive CRUD web app for recording skills and tracking proficiency (React 19, TypeScript, Vite, Tailwind CSS).
+• Personal Finance Tracker — Expense categorization and budget-comparison tool (TypeScript, React, Tailwind CSS).
+• Health & BMI Analytics — Interactive screening calculator combining software engineering with my Sport Science background (TypeScript).
 
-Open [http://localhost:3000](http://localhost:3000).
+ Connect With Me
 
-## Checks
-
-```bash
-npm run lint
-npx tsc --noEmit
-npm run build
-```
-
-## Portfolio content and assets
-
-- Edit profile, project, experience, education, and certification data in `src/data/portfolio.ts`.
-- Store the profile photo at `public/profile.jpg`.
-- Store the CV at `public/Surafel_Mengist_CV.pdf`.
-- Store certificate images in `public/certificates/`.
+• Portfolio & Notes: surafel.dev
+• Email: surafelmengist2015@gmail.com
+• Phone / WhatsApp: +251 977 898 771
