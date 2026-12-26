@@ -12,7 +12,7 @@ export interface Project {
   tags: string[];
   githubUrl?: string;
   liveUrl?: string;
-  liveUrlIsPlaceholder?: boolean;
+  previewImage?: string;
   status: "Featured" | "Concept";
   accent: "cyan" | "indigo" | "violet";
 }

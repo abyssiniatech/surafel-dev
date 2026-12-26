@@ -7,21 +7,18 @@ import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const links = [
+  { id: "home", label: "Home" },
   { id: "about", label: "About" },
+  { id: "story", label: "In Focus" },
   { id: "services", label: "Services" },
   { id: "stack", label: "Technology" },
-  { id: "projects", label: "Selected Work" },
-  { id: "experience", label: "Journey" },
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
   { id: "certifications", label: "Credentials" },
-  { id: "writings", label: "Notes" },
+  { id: "writings", label: "Writing" },
   { id: "contact", label: "Contact" },
 ];
-const mobileLinks = [
-  { id: "home", label: "Home" },
-  ...links,
-  { id: "story", label: "In Focus" },
-];
-const sectionIds = mobileLinks.map((link) => link.id);
+const sectionIds = links.map((link) => link.id);
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -78,7 +75,7 @@ export function Navbar() {
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
               className="overflow-hidden border-t border-slate-200 bg-white px-5 py-4 dark:border-white/10 dark:bg-slate-950"
             >
-              {mobileLinks.map((link) => (
+              {links.map((link) => (
                 <a
                   key={link.id}
                   href={`#${link.id}`}

@@ -75,7 +75,33 @@ export function Projects() {
                   <span>SELECTED WORK</span>
                   <span>0{index + 1}</span>
                 </div>
-                <span className="project-art-mark">{project.monogram}</span>
+                <div className="project-art-stage">
+                  <span className="project-art-mark">{project.monogram}</span>
+                  <div
+                    className="project-art-preview"
+                    style={
+                      project.previewImage
+                        ? { backgroundImage: `url("${project.previewImage}")` }
+                        : undefined
+                    }
+                  >
+                    {!project.previewImage ? (
+                      <>
+                        <div className="project-art-preview-bar">
+                          <span />
+                          <span />
+                          <span />
+                          <i />
+                        </div>
+                        <div className="project-art-preview-content">
+                          <span />
+                          <span />
+                          <span />
+                        </div>
+                      </>
+                    ) : null}
+                  </div>
+                </div>
                 <div className="project-art-bottom">
                   <span>{project.category}</span>
                   <span className="project-art-rule" />
@@ -117,8 +143,8 @@ export function Projects() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`Open live demo for ${project.title}${project.liveUrlIsPlaceholder ? " (placeholder link)" : ""}`}
-                      title={project.liveUrlIsPlaceholder ? "Placeholder link — replace with the deployed demo URL" : "Open live demo"}
+                      aria-label={`Open live demo for ${project.title}`}
+                      title="Open live demo"
                       className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-blue-500 hover:text-blue-700 dark:border-white/10 dark:text-slate-300 dark:hover:text-blue-300"
                     >
                       Live Demo

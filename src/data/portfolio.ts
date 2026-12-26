@@ -112,15 +112,13 @@ export const projects: Project[] = [
     title: "Skills Tracker",
     monogram: "ST",
     description:
-      "People need a consistent way to record skills and progress. This CRUD app uses React 19, TypeScript, Vite, and Tailwind CSS, with deployment on Vercel.",
+      "People need a consistent way to record skills and track proficiency. This CRUD app uses React 19, TypeScript, Vite, and Tailwind CSS.",
     category: "Frontend & UI",
     categories: ["Frontend & UI", "TypeScript & Next.js"],
-    tags: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Vercel"],
+    tags: ["React 19", "TypeScript", "Vite", "Tailwind CSS"],
     status: "Featured",
     accent: "indigo",
     githubUrl: "https://github.com",
-    liveUrl: "https://example.com",
-    liveUrlIsPlaceholder: true,
   },
   {
     title: "School Management Dashboard",
@@ -303,31 +301,28 @@ export const writings = [
       "A walkthrough of API boundaries, business logic, and data access in a Next.js and ASP.NET Core app.",
     sections: [
       {
-        heading: "Start with the request path",
+        heading: "Trace the request",
         paragraphs: [
-          "A browser action should have a clear route through the system: a Next.js page sends a request to an ASP.NET Core endpoint, the endpoint validates it, an application service performs the use case, and a repository reads or writes data.",
-          "Keeping those jobs separate makes it easier to test the rules without starting the web server or connecting to the production database.",
+          "For a feature such as creating an order, follow the request from the Next.js form to an ASP.NET Core endpoint, through the application use case, and into persistence. Each boundary has one job: the UI gathers input, the endpoint handles HTTP, the use case applies rules, and infrastructure stores data.",
         ],
       },
       {
-        heading: "Keep business rules out of the UI",
+        heading: "Keep rules at the API boundary",
         paragraphs: [
-          "The Next.js interface should handle display, interaction, and form feedback. It should not be the only place where important rules are enforced. Validate input again at the API boundary, then keep domain rules in application or domain code.",
+          "Client-side checks improve feedback but are not security controls. Validate the request again on the server, enforce authorization on protected operations, and return consistent validation errors. Document the request and response with OpenAPI so the Next.js client can use the same field names and nullability.",
         ],
       },
       {
-        heading: "Define a useful API contract",
+        heading: "Use only the layers you need",
         paragraphs: [
-          "Give each endpoint a clear request and response shape. Return validation errors in a consistent format, use authorization policies for protected actions, and document the endpoints with OpenAPI.",
-          "Generate or share TypeScript types from the contract where practical so the UI and API agree on field names and nullability.",
+          "Keep use-case rules testable without a web server or live database, but do not add a mediator or interface for every class by default. Introduce another abstraction when it makes a real change easier to test or maintain.",
         ],
       },
-      {
-        heading: "Add layers only when they help",
-        paragraphs: [
-          "A small feature may not need a mediator, several interfaces, or a separate project for every layer. Begin with clear boundaries and add indirection when it improves testing, ownership, or the ability to change infrastructure.",
-        ],
-      },
+    ],
+    takeaways: [
+      "Keep HTTP handling, application rules, and persistence responsibilities distinct.",
+      "Validate and authorize requests on the server, even when the UI checks them too.",
+      "Add abstractions when they improve testing or changeability, not by default.",
     ],
   },
   {
@@ -338,29 +333,28 @@ export const writings = [
       "How I teach programming concepts through practical coding exercises.",
     sections: [
       {
-        heading: "Begin with a concrete task",
+        heading: "Start with a concrete problem",
         paragraphs: [
-          "Before introducing syntax, give learners a small problem they recognize: calculate a total, compare two scores, or decide whether a value is within a range. Ask what information goes in and what result should come out.",
+          "Before introducing syntax, use a familiar task such as calculating a total or comparing two scores. Ask students to name the input and desired output; this gives the code a purpose they can reason about.",
         ],
       },
       {
-        heading: "Break the solution into steps",
+        heading: "Write and trace the steps",
         paragraphs: [
-          "Write the steps in plain language or pseudocode. Name the inputs, the decision or calculation, and the expected output. This lets students discuss the logic before punctuation and language rules get in the way.",
+          "Put the solution into plain language or pseudocode before choosing a programming language. Then trace a normal input and an edge case in a small table, showing how each variable changes and why a condition evaluates the way it does.",
         ],
       },
       {
-        heading: "Trace one example together",
+        heading: "Give learners a chance to change it",
         paragraphs: [
-          "Use a table to track each variable as the program runs. Include an ordinary input and an edge case. Students can then explain why a condition is true or how a loop changes its values.",
+          "Once the first version works, ask learners to change a rule, add an input, or predict the result for a new value. Their explanation and test cases reveal whether they understand the logic, not just the syntax.",
         ],
       },
-      {
-        heading: "Let learners change and test it",
-        paragraphs: [
-          "After the first solution works, ask students to change a rule, add an input, or predict what happens for a new value. Short exercises with quick feedback help reveal misunderstandings early.",
-        ],
-      },
+    ],
+    takeaways: [
+      "Define inputs and expected outputs before writing code.",
+      "Trace both an ordinary case and an edge case step by step.",
+      "Ask learners to explain and modify a working solution.",
     ],
   },
   {
@@ -373,27 +367,26 @@ export const writings = [
       {
         heading: "Begin with a question",
         paragraphs: [
-          "Choose a specific question before collecting data, such as how a training group’s attendance changes over a term. Define the measure, the time period, and what comparison would be useful.",
+          "Choose one question before collecting data—for example, how a training group’s attendance changes over a term. Define the measure, observation period, and useful comparison first; otherwise it is easy to collect numbers that do not answer anything.",
         ],
       },
       {
-        heading: "Collect consistent, appropriate data",
+        heading: "Record consistent data",
         paragraphs: [
-          "Use the same units and recording rules for each observation. Collect only information needed for the question, explain how it will be used, and protect personal or health-related details.",
+          "Use the same units and recording rules for every observation. Collect only what is needed, explain how it will be used, and protect personal or health-related information. Before comparing results, check missing values and unusual entries.",
         ],
       },
       {
-        heading: "Summarize before drawing conclusions",
+        heading: "Explain what the data can show",
         paragraphs: [
-          "Check missing values and outliers, then calculate simple summaries such as counts, averages, and changes over time. A chart can show patterns, but an association by itself does not show that one factor caused another.",
+          "Summarize with counts, averages, or changes over time, then use a chart that fits the question. State who the data represents and how it was collected; a pattern or association does not prove causation. Measures such as BMI are screening references, not individual diagnoses or complete assessments of fitness.",
         ],
       },
-      {
-        heading: "Show limits with the result",
-        paragraphs: [
-          "State who the data represents, how it was collected, and what it cannot tell you. For example, BMI is a broad screening measure and should not be treated as an individual diagnosis or a complete measure of fitness.",
-        ],
-      },
+    ],
+    takeaways: [
+      "Decide what question the data should answer before collecting it.",
+      "Use consistent measures and protect sensitive information.",
+      "Show limitations; a trend is not proof of cause and effect.",
     ],
   },
 ] as const;

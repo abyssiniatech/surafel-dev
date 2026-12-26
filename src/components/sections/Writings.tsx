@@ -22,8 +22,8 @@ export function Writings() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="07 / Technical Notes"
-          title="Practical notes from my work."
-          description="Short articles on software architecture, teaching programming, and working with sports data."
+          title="Technical notes."
+          description="Practical notes from my work. Short articles on software architecture, teaching programming, and working with sports data."
         />
         <div className="mt-9 grid gap-4 md:grid-cols-3">
           {writings.map((item, index) => (
@@ -58,6 +58,9 @@ export function Writings() {
       <dialog
         ref={dialogRef}
         aria-labelledby={activeNote ? `note-title-${activeNote.slug}` : undefined}
+        aria-describedby={
+          activeNote ? `note-description-${activeNote.slug}` : undefined
+        }
         onClose={() => setActiveNote(null)}
         onCancel={(event) => {
           event.preventDefault();
@@ -84,7 +87,10 @@ export function Writings() {
                 >
                   {activeNote.title}
                 </h2>
-                <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
+                <p
+                  id={`note-description-${activeNote.slug}`}
+                  className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400"
+                >
                   {activeNote.description}
                 </p>
               </div>
@@ -115,6 +121,25 @@ export function Writings() {
                 </section>
               ))}
             </div>
+            <section className="mt-7 rounded-2xl border border-blue-500/15 bg-blue-500/5 p-5">
+              <h3 className="text-base font-bold text-slate-950 dark:text-white">
+                Key takeaways
+              </h3>
+              <ul className="mt-3 space-y-2">
+                {activeNote.takeaways.map((takeaway) => (
+                  <li
+                    key={takeaway}
+                    className="flex gap-2 text-sm leading-6 text-slate-600 dark:text-slate-300"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 size-1.5 shrink-0 rounded-full bg-blue-600 dark:bg-blue-300"
+                    />
+                    {takeaway}
+                  </li>
+                ))}
+              </ul>
+            </section>
           </div>
         ) : null}
       </dialog>
