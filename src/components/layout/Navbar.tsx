@@ -1,0 +1,88 @@
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
+import { useScrollSpy } from "@/hooks/useScrollSpy";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+
+const links = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "story", label: "In Focus" },
+  { id: "services", label: "Services" },
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "writings", label: "Writing" },
+  { id: "contact", label: "Contact" },
+];
+const sectionIds = links.map((link) => link.id);
+
+export function Navbar() {
+  const [open, setOpen] = useState(false);
+  const active = useScrollSpy(sectionIds);
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-900/5 bg-[#fbfaf7]/90 backdrop-blur-xl dark:border-white/10 dark:bg-[#07111f]/90">
+      <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between px-5 sm:px-8" aria-label="Primary navigation">
+        <a href="#home" className="flex items-center gap-3 font-mono text-sm font-bold text-slate-950 dark:text-white">
+          <span className="grid size-9 place-items-center rounded-lg bg-gradient-to-br from-blue-600 to-emerald-500 text-sm text-white shadow-lg shadow-blue-600/20">SM</span>
+          <span className="hidden sm:inline">surafel.dev</span>
+        </a>
+
+        <div className="hidden items-center gap-1 md:flex">
+          {links.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              className={`rounded-full px-3 py-2 text-sm font-medium transition ${
+                active === link.id
+                  ? "bg-blue-500/10 text-blue-700 dark:text-blue-300"
+                  : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+              }`}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            className="grid size-10 place-items-center rounded-full border border-slate-300/70 text-slate-700 md:hidden dark:border-white/10 dark:text-slate-200"
+            aria-expanded={open}
+            aria-label="Toggle navigation"
+          >
+            {open ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
+      </nav>
+
+      <AnimatePresence>
+      {open ? (
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          exit={reduceMotion ? undefined : { opacity: 0, height: 0 }}
+          transition={{ type: "spring", stiffness: 300, damping: 30 }}
+          className="overflow-hidden border-t border-slate-200 bg-white px-5 py-4 md:hidden dark:border-white/10 dark:bg-slate-950"
+        >
+          {links.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={() => setOpen(false)}
+              className="block rounded-lg px-3 py-3 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/5"
+            >
+              {link.label}
+            </a>
+          ))}
+        </motion.div>
+      ) : null}
+      </AnimatePresence>
+    </header>
+  );
+}
