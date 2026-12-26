@@ -231,7 +231,7 @@ export const certifications: Certification[] = [
   },
   {
     name: "Full-Stack Software Development Bootcamp",
-    issuer: "EASE-QIYAS Skills for Job · Entrepreneurship Development Institute",
+    issuer: "Addis Ababa University · QIYAS Project",
     imagePath: "/certificates/full-stack-development.jpg",
     date: "Web & mobile · May–October 2026",
   },
@@ -289,21 +289,104 @@ export const languages = [
 
 export const writings = [
   {
+    slug: "clean-architecture-nextjs-aspnet-core",
     title: "Clean Architecture in ASP.NET Core & Next.js: A Practical Guide",
     category: "Full-Stack Engineering",
     description:
       "A walkthrough of API boundaries, business logic, and data access in a Next.js and ASP.NET Core app.",
+    sections: [
+      {
+        heading: "Start with the request path",
+        paragraphs: [
+          "A browser action should have a clear route through the system: a Next.js page sends a request to an ASP.NET Core endpoint, the endpoint validates it, an application service performs the use case, and a repository reads or writes data.",
+          "Keeping those jobs separate makes it easier to test the rules without starting the web server or connecting to the production database.",
+        ],
+      },
+      {
+        heading: "Keep business rules out of the UI",
+        paragraphs: [
+          "The Next.js interface should handle display, interaction, and form feedback. It should not be the only place where important rules are enforced. Validate input again at the API boundary, then keep domain rules in application or domain code.",
+        ],
+      },
+      {
+        heading: "Define a useful API contract",
+        paragraphs: [
+          "Give each endpoint a clear request and response shape. Return validation errors in a consistent format, use authorization policies for protected actions, and document the endpoints with OpenAPI.",
+          "Generate or share TypeScript types from the contract where practical so the UI and API agree on field names and nullability.",
+        ],
+      },
+      {
+        heading: "Add layers only when they help",
+        paragraphs: [
+          "A small feature may not need a mediator, several interfaces, or a separate project for every layer. Begin with clear boundaries and add indirection when it improves testing, ownership, or the ability to change infrastructure.",
+        ],
+      },
+    ],
   },
   {
+    slug: "teaching-programming-logic",
     title: "Teaching Programming Logic: Lessons from 10+ Years in the Classroom",
     category: "Education & Mentorship",
     description:
       "How I teach programming concepts through practical coding exercises.",
+    sections: [
+      {
+        heading: "Begin with a concrete task",
+        paragraphs: [
+          "Before introducing syntax, give learners a small problem they recognize: calculate a total, compare two scores, or decide whether a value is within a range. Ask what information goes in and what result should come out.",
+        ],
+      },
+      {
+        heading: "Break the solution into steps",
+        paragraphs: [
+          "Write the steps in plain language or pseudocode. Name the inputs, the decision or calculation, and the expected output. This lets students discuss the logic before punctuation and language rules get in the way.",
+        ],
+      },
+      {
+        heading: "Trace one example together",
+        paragraphs: [
+          "Use a table to track each variable as the program runs. Include an ordinary input and an edge case. Students can then explain why a condition is true or how a loop changes its values.",
+        ],
+      },
+      {
+        heading: "Let learners change and test it",
+        paragraphs: [
+          "After the first solution works, ask students to change a rule, add an input, or predict what happens for a new value. Short exercises with quick feedback help reveal misunderstandings early.",
+        ],
+      },
+    ],
   },
   {
+    slug: "sports-data-with-software",
     title: "Applying Data Analytics to Sport Science and Human Performance",
     category: "Interdisciplinary Tech",
     description:
       "Ways to collect, analyze, and present sports-performance data with software.",
+    sections: [
+      {
+        heading: "Begin with a question",
+        paragraphs: [
+          "Choose a specific question before collecting data, such as how a training group’s attendance changes over a term. Define the measure, the time period, and what comparison would be useful.",
+        ],
+      },
+      {
+        heading: "Collect consistent, appropriate data",
+        paragraphs: [
+          "Use the same units and recording rules for each observation. Collect only information needed for the question, explain how it will be used, and protect personal or health-related details.",
+        ],
+      },
+      {
+        heading: "Summarize before drawing conclusions",
+        paragraphs: [
+          "Check missing values and outliers, then calculate simple summaries such as counts, averages, and changes over time. A chart can show patterns, but an association by itself does not show that one factor caused another.",
+        ],
+      },
+      {
+        heading: "Show limits with the result",
+        paragraphs: [
+          "State who the data represents, how it was collected, and what it cannot tell you. For example, BMI is a broad screening measure and should not be treated as an individual diagnosis or a complete measure of fitness.",
+        ],
+      },
+    ],
   },
 ] as const;

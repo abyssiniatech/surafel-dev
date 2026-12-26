@@ -106,7 +106,7 @@ export function Projects() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`View code for ${project.title} on GitHub`}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition hover:text-blue-700 dark:text-slate-300 dark:hover:text-blue-300"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-blue-500 hover:text-blue-700 dark:border-white/10 dark:text-slate-300 dark:hover:text-blue-300"
                   >
                     <CodeXml size={15} aria-hidden="true" />
                     View Code on GitHub
@@ -118,7 +118,7 @@ export function Projects() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Open live demo for ${project.title}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 transition hover:text-blue-700 dark:text-slate-300 dark:hover:text-blue-300"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-blue-500 hover:text-blue-700 dark:border-white/10 dark:text-slate-300 dark:hover:text-blue-300"
                     >
                       Live Demo
                       <ArrowUpRight size={14} aria-hidden="true" />
